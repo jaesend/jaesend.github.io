@@ -1,11 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaesen</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Startup Archive</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        h1 { font-size: 2rem; letter-spacing: -0.025em; }
+        .subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 0.25rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+        .card h2 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .meta {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            color: var(--text);
+            background: var(--bg);
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            display: inline-block;
+            align-self: flex-start;
+        }
+        footer {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-  <h1>Site is live</h1>
+
+    <header>
+        <h1>// Language Startup Archive</h1>
+        <p class="subtitle">Minimalist syntax, structure, and toolchain quick-reference guides.</p>
+    </header>
+
+    <main class="grid">
+        <a href="cpp.html" class="card">
+            <div>
+                <h2>C++</h2>
+                <p>Compiled systems programming language. Covers headers, static types, raw/standard arrays, free functions, and g++ build commands.</p>
+            </div>
+            <span class="meta">ext: .cpp / .hpp | g++</span>
+        </a>
+
+        <a href="java.html" class="card">
+            <div>
+                <h2>Java</h2>
+                <p>Object-oriented, JVM-based language. Covers package/class structure, primitive vs. reference types, methods, javac, and runtime execution.</p>
+            </div>
+            <span class="meta">ext: .java | javac → java</span>
+        </a>
+    </main>
+
+    <footer>
+        <p>Archive Index • Local Documentation Build</p>
+    </footer>
+
 </body>
 </html>
