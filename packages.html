@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages & Package Managers | Archive</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --code-bg: #090d16;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        nav { margin-bottom: 1.5rem; }
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        nav a:hover { text-decoration: underline; }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1 { font-size: 2rem; }
+        .badge {
+            display: inline-block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 240px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.75rem; }
+        p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.88rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th { color: var(--text); font-weight: 600; background: rgba(9, 13, 22, 0.45); }
+        td { color: var(--muted); }
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            margin-top: 0.5rem;
+        }
+        code.inline {
+            background: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.88em;
+            color: #e2e8f0;
+        }
+        aside.sidebar {
+            position: sticky;
+            top: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+        aside.sidebar h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+        .toc { display: flex; flex-direction: column; gap: 0.4rem; }
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.86rem;
+        }
+        .toc a:hover { border-color: var(--accent); color: var(--accent); }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            aside.sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav><a href="index.html">← Back to Archive Index</a></nav>
+
+    <header>
+        <h1>Packages & Package Managers</h1>
+        <span class="badge">brew • apt • pacman • dnf • winget</span>
+    </header>
+
+    <div class="layout">
+        <main>
+            <section id="managers">
+                <h2>1. Package Managers</h2>
+                <p>Use your OS's native manager for system libraries, and userland/cross-platform managers when you need newer releases.</p>
+                <table>
+                    <thead><tr><th>Manager</th><th>Platform / Distros</th><th>Install</th><th>Update / Upgrade</th><th>Search</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">brew</code></td><td>macOS & Linuxbrew</td><td><code class="inline">brew install <pkg></code></td><td><code class="inline">brew update && brew upgrade</code></td><td><code class="inline">brew search <pkg></code></td></tr>
+                        <tr><td><code class="inline">apt</code></td><td>Debian, Ubuntu, Mint</td><td><code class="inline">sudo apt install <pkg></code></td><td><code class="inline">sudo apt update && sudo apt upgrade</code></td><td><code class="inline">apt search <pkg></code></td></tr>
+                        <tr><td><code class="inline">pacman</code></td><td>Arch Linux (rolling)</td><td><code class="inline">pacman -S <pkg></code></td><td><code class="inline">pacman -Syu</code></td><td><code class="inline">pacman -Ss <pkg></code></td></tr>
+                        <tr><td><code class="inline">dnf</code></td><td>Fedora, RHEL, Rocky</td><td><code class="inline">sudo dnf install <pkg></code></td><td><code class="inline">sudo dnf upgrade</code></td><td><code class="inline">dnf search <pkg></code></td></tr>
+                        <tr><td><code class="inline">winget</code></td><td>Windows 10 / 11</td><td><code class="inline">winget install <pkg></code></td><td><code class="inline">winget upgrade --all</code></td><td><code class="inline">winget search <pkg></code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="media">
+                <h2>2. Media & Extraction</h2>
+                <p><strong>ffmpeg</strong> — audio/video transcoding, remuxing, trimming, and container conversion.</p>
+                <pre><code># Install: brew install ffmpeg | sudo apt install ffmpeg | pacman -S ffmpeg
+ffmpeg -i input.mov -c:v libx264 -crf 23 -c:a aac output.mp4</code></pre>
+
+                <p><strong>yt-dlp</strong> — CLI media downloader supporting format selectors, subtitles, and metadata embedding. Pair with <code class="inline">ffmpeg</code> for merging and audio extraction.</p>
+                <pre><code># Install: brew install yt-dlp | pacman -Syu yt-dlp | winget install yt-dlp.yt-dlp
+yt-dlp -f "bv*+ba/b" --merge-output-format mp4 "<URL>"</code></pre>
+            </section>
+
+            <section id="editors">
+                <h2>3. Editors & Terminal Multiplexers</h2>
+                <p><strong>vim</strong> / <strong>neovim</strong> — modal text editors; install <code class="inline">gvim</code> on Arch if you want terminal <code class="inline">vim</code> with <code class="inline">+clipboard</code> support.</p>
+                <pre><code># Install: brew install vim neovim | sudo apt install vim neovim | pacman -S vim neovim</code></pre>
+
+                <p><strong>tmux</strong> — terminal multiplexer for persistent sessions, panes, and detached SSH/WSL workflows.</p>
+                <pre><code># Install: brew install tmux | sudo apt install tmux | pacman -S tmux
+tmux new -s dev</code></pre>
+            </section>
+
+            <section id="search">
+                <h2>4. Search, Navigation & Data Tools</h2>
+                <table>
+                    <thead><tr><th>Package</th><th>Role</th><th>Quick Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">ripgrep</code> (<code class="inline">rg</code>)</td><td>Fast regex code search respecting <code class="inline">.gitignore</code></td><td><code class="inline">rg "std::unique_ptr" src/</code></td></tr>
+                        <tr><td><code class="inline">fd</code></td><td>Fast ergonomic replacement for <code class="inline">find</code></td><td><code class="inline">fd -e hpp</code></td></tr>
+                        <tr><td><code class="inline">fzf</code></td><td>Interactive fuzzy finder for files, history, and pipes</td><td><code class="inline">git log --oneline | fzf</code></td></tr>
+                        <tr><td><code class="inline">jq</code></td><td>Command-line JSON query, filter, and formatter</td><td><code class="inline">curl -s api.example.com | jq '.status'</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="vcs">
+                <h2>5. Source Control & Transfers</h2>
+                <p><strong>git</strong>, <strong>curl</strong>, and <strong>openssh</strong> — version control, HTTP inspection, and SSH key/agent tooling (<code class="inline">ssh-keygen</code> lives in <code class="inline">openssh</code>).</p>
+                <pre><code># Arch WSL missing ssh-keygen fix:
+pacman -Syu openssh
+curl -I https://github.com</code></pre>
+            </section>
+			<section id="archives">
+                <h2>6. Archives & Compression</h2>
+                <p><strong>7-Zip</strong> (<code class="inline">7z</code> / <code class="inline">7zz</code>) — high-ratio LZMA/LZMA2 archiver; on Arch Linux the package is <code class="inline">7zip</code> (replaces legacy <code class="inline">p7zip</code>). Note that <code class="inline">.7z</code> does not preserve POSIX owner/group metadata, so stick to <code class="inline">tar</code> for Linux system backups.</p>
+                <pre><code># Install: brew install 7zip | sudo apt install 7zip | pacman -S 7zip | dnf install 7zip
+# Windows: winget install -e --id 7zip.7zip
+7z a archive.7z src/           # Create archive
+7z x archive.7z -oout_dir/     # Extract preserving paths
+7z l archive.7z                # List contents
+7z a -p -mhe=on secret.7z dir/  # Encrypt archive + headers</code></pre>
+            </section>
+        </main>
+
+        <aside class="sidebar" aria-label="Packages guide sections">
+            <h2>Sections</h2>
+            <div class="toc">
+                <a href="#managers">1. Package Managers</a>
+                <a href="#media">2. Media & Extraction</a>
+                <a href="#editors">3. Editors & Multiplexers</a>
+                <a href="#search">4. Search & JSON</a>
+                <a href="#vcs">5. Git, cURL & SSH</a>
+				<a href="#archives">6. 7-Zip & Archives</a>
+            </div>
+        </aside>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bash & Unix Shell Guide | Archive</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --code-bg: #090d16;
+            --border: #334155;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        nav { margin-bottom: 1.5rem; }
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        nav a:hover { text-decoration: underline; }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1 { font-size: 2rem; }
+        .badge {
+            display: inline-block;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 240px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h2 { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.75rem; }
+        p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        th { color: var(--text); font-weight: 600; background: rgba(9, 13, 22, 0.45); }
+        td { color: var(--muted); }
+        pre {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            margin-top: 0.5rem;
+        }
+        code.inline {
+            background: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.88em;
+            color: #e2e8f0;
+        }
+        aside.sidebar {
+            position: sticky;
+            top: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+        aside.sidebar h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+        .toc { display: flex; flex-direction: column; gap: 0.4rem; }
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            font-size: 0.86rem;
+        }
+        .toc a:hover { border-color: var(--accent); color: var(--accent); }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            aside.sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav><a href="index.html">← Back to Archive Index</a></nav>
+
+    <header>
+        <h1>Bash & Unix Shell Guide</h1>
+        <span class="badge">POSIX / GNU Bash • Streams, Globs, Networking & WSL</span>
+    </header>
+
+    <div class="layout">
+        <main>
+            <section id="files">
+                <h2>1. File Discovery, Links & Disk Usage</h2>
+                <table>
+                    <thead><tr><th>Command</th><th>Descriptor</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">find</code></td><td>Locate files by name, type, size, or age</td><td><code class="inline">find . -name '*.cpp' -type f</code></td></tr>
+                        <tr><td><code class="inline">du -sh</code></td><td>Summarize disk usage for files/directories</td><td><code class="inline">du -sh *</code></td></tr>
+                        <tr><td><code class="inline">ln -s</code></td><td>Create a symbolic link (target first, link second)</td><td><code class="inline">ln -s ~/.config/app.conf ./app.conf</code></td></tr>
+                        <tr><td><code class="inline">rm -rf</code></td><td>Recursive, forced delete; quote paths and double-check globs</td><td><code class="inline">rm -rf ./build_tmp</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="text">
+                <h2>2. Text Search, Streams & Pipes</h2>
+                <table>
+                    <thead><tr><th>Command</th><th>Descriptor</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">grep -rn</code></td><td>Recursive search with line numbers</td><td><code class="inline">grep -rn "TODO" src/</code></td></tr>
+                        <tr><td><code class="inline">head</code> / <code class="inline">tail -f</code></td><td>Show top lines or follow appended log output</td><td><code class="inline">tail -n 50 -f app.log</code></td></tr>
+                        <tr><td><code class="inline">sed</code></td><td>Stream editor for inline substitutions</td><td><code class="inline">sed -i 's/foo/bar/g' file.txt</code></td></tr>
+                        <tr><td><code class="inline">awk</code></td><td>Field/column processing and filtering</td><td><code class="inline">awk '{print $1, $NF}' access.log</code></td></tr>
+                        <tr><td><code class="inline">wc -l</code></td><td>Count lines (also <code class="inline">-w</code> words, <code class="inline">-c</code> bytes)</td><td><code class="inline">git status --short | wc -l</code></td></tr>
+                        <tr><td><code class="inline">xargs</code></td><td>Convert stdin lines into command arguments</td><td><code class="inline">find . -name '*.o' | xargs rm -f</code></td></tr>
+                        <tr><td><code class="inline">tee</code></td><td>Write stdout to both a file and the terminal</td><td><code class="inline">make 2>&1 | tee build.log</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="perms">
+                <h2>3. Permissions, Processes & Environment</h2>
+                <table>
+                    <thead><tr><th>Command</th><th>Descriptor</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">chmod</code></td><td>Change mode bits (octal or symbolic)</td><td><code class="inline">chmod 600 ~/.ssh/config</code></td></tr>
+                        <tr><td><code class="inline">chown</code></td><td>Change file owner and group</td><td><code class="inline">chown -R user:group project/</code></td></tr>
+                        <tr><td><code class="inline">ps aux</code> / <code class="inline">pgrep</code></td><td>List processes or match PIDs by name</td><td><code class="inline">pgrep -af ssh-agent</code></td></tr>
+                        <tr><td><code class="inline">kill</code></td><td>Send signals (SIGTERM default, SIGKILL <code class="inline">-9</code>)</td><td><code class="inline">kill -15 1234</code></td></tr>
+                        <tr><td><code class="inline">env</code> / <code class="inline">export</code></td><td>Inspect or export shell environment variables</td><td><code class="inline">export CXX=g++</code></td></tr>
+                        <tr><td><code class="inline">command -v</code></td><td>Resolve executable path or shell builtin</td><td><code class="inline">command -v ssh-keygen</code></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="archives">
+                <h2>4. Archives & Sync</h2>
+                <pre><code># Pack and extract gzipped tarballs
+tar -czf archive.tar.gz src/ include/
+tar -xzf archive.tar.gz -C /tmp/restore
+
+# Incremental local or SSH copy preserving metadata
+rsync -av --delete ./dist/ user@host:/var/www/site/</code></pre>
+            </section>
+
+            <section id="globs">
+                <h2>5. Wildcards, Globbing & Quoting</h2>
+                <p>Bash expands globs against existing paths before the command runs.</p>
+                <table>
+                    <thead><tr><th>Pattern</th><th>Behavior</th><th>Example</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="inline">*</code></td><td>Zero or more characters in one path segment</td><td><code class="inline">*.html</code></td></tr>
+                        <tr><td><code class="inline">?</code></td><td>Exactly one character</td><td><code class="inline">part?.cpp</code></td></tr>
+                        <tr><td><code class="inline">[abc]</code> / <code class="inline">[a-z]</code></td><td>Character class or range; <code class="inline">[!0-9]</code> negates</td><td><code class="inline">header[1-3].html</code></td></tr>
+                        <tr><td><code class="inline">**</code></td><td>Recursive match across subdirs (<code class="inline">shopt -s globstar</code>)</td><td><code class="inline">src/**/*.hpp</code></td></tr>
+                        <tr><td><code class="inline">{a,b}</code></td><td>Brace expansion (runs even if paths do not exist)</td><td><code class="inline">cp cfg.{bak,orig}</code></td></tr>
+                        <tr><td><code class="inline">~</code></td><td>Expands to current or named user home directory</td><td><code class="inline">~/.ssh/id_ed25519</code></td></tr>
+                    </tbody>
+                </table>
+                <pre><code># Single quotes: literal (no $VAR, no globbing)
+printf '%s\n' '*.cpp' '$HOME'
+
+# Double quotes: $VAR expands; globs stay literal in most arguments
+echo "$HOME/*.cpp"</code></pre>
+            </section>
+
+            <section id="net">
+                <h2>6. Networking (ping, ipconfig Equivalents & WSL)</h2>
+                <table>
+                    <thead><tr><th>Task</th><th>Linux / Bash Command</th><th>Windows / WSL Note</th></tr></thead>
+                    <tbody>
+                        <tr><td>Reachability</td><td><code class="inline">ping -c 4 1.1.1.1</code></td><td>Linux pings forever without <code class="inline">-c</code></td></tr>
+                        <tr><td>Interfaces & IPs</td><td><code class="inline">ip addr</code> / <code class="inline">ip -br addr</code></td><td>Equivalent to <code class="inline">ipconfig /all</code>; WSL can call <code class="inline">ipconfig.exe</code></td></tr>
+                        <tr><td>Routes / Gateway</td><td><code class="inline">ip route</code></td><td>Equivalent to <code class="inline">route print</code></td></tr>
+                        <tr><td>Listening ports</td><td><code class="inline">ss -tulpn</code></td><td>Modern replacement for <code class="inline">netstat</code></td></tr>
+                        <tr><td>DNS lookup</td><td><code class="inline">getent hosts github.com</code> / <code class="inline">dig</code></td><td>Checks NSS/hosts and DNS resolution</td></tr>
+                        <tr><td>HTTP headers</td><td><code class="inline">curl -I https://example.com</code></td><td>Inspect status code and TLS headers</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <aside class="sidebar" aria-label="Bash guide sections">
+            <h2>Sections</h2>
+            <div class="toc">
+                <a href="#files">1. Files & Links</a>
+                <a href="#text">2. Search & Streams</a>
+                <a href="#perms">3. Perms & Procs</a>
+                <a href="#archives">4. Archives & Sync</a>
+                <a href="#globs">5. Wildcards & Globs</a>
+                <a href="#net">6. Networking</a>
+            </div>
+        </aside>
+    </div>
+
+</body>
+</html>
