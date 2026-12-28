@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><iostream> | C++ Header Archive</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --code-bg: #090d16;
+            --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6;
+            padding: 2rem; max-width: 900px; margin: 0 auto;
+        }
+        nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        nav a:hover { text-decoration: underline; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+        section {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem;
+        }
+        h2 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.6rem; }
+        p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+        ul { padding-left: 1.2rem; }
+        pre {
+            background: var(--code-bg); border: 1px solid var(--border);
+            border-radius: 6px; padding: 1rem; overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem; color: #e2e8f0;
+        }
+        code.inline {
+            background: var(--code-bg); padding: 0.15rem 0.4rem;
+            border-radius: 4px; font-family: monospace; color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../cpp.html">← C++ Guide</a>
+        <a href="../index.html">Archive Index</a>
+    </nav>
+    <header>
+        <h1><iostream></h1>
+        <p>Standard console input, output, and error stream objects (cppreference).</p>
+    </header>
+    <section>
+        <h2>Global Stream Objects</h2>
+        <ul>
+            <li><code class="inline">std::cin</code> — standard input (<code class="inline">stdin</code>), extracted with <code class="inline">>></code> (whitespace-delimited) or <code class="inline">std::getline</code>.</li>
+            <li><code class="inline">std::cout</code> — buffered standard output (<code class="inline">stdout</code>), inserted with <code class="inline"><<</code>.</li>
+            <li><code class="inline">std::cerr</code> — unbuffered standard error (<code class="inline">stderr</code>) for diagnostics and errors.</li>
+            <li><code class="inline">'\n'</code> vs <code class="inline">std::endl</code> — <code class="inline">'\n'</code> writes a newline; <code class="inline">std::endl</code> writes a newline <em>and</em> forces a buffer flush.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Reading Tokens & Validating Input</h2>
+        <p>When <code class="inline">std::cin >> x</code> fails (e.g., text entered for an <code class="inline">int</code>), the stream enters a fail state until cleared.</p>
+        <pre><code>#include <iostream>
+#include <limits>
+#include <string>
+
+int main() {
+    int age = 0;
+    std::cout << "Enter age: ";
+    if (!(std::cin >> age)) {
+        std::cerr << "Invalid integer input\n";
+        std::cin.clear(); // Reset error flags
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        return 1;
+    }
+
+    // Consume leftover newline before calling std::getline
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    std::string full_name;
+    std::cout << "Enter full name: ";
+    std::getline(std::cin, full_name);
+
+    std::cout << full_name << " (" << age << ")\n";
+    return 0;
+}</code></pre>
+    </section>
+</body>
+</html>

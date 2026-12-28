@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><string> | C++ Header Archive</title>
+    <style>
+        :root {
+            --bg: #0f172a; --surface: #1e293b; --code-bg: #090d16;
+            --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.6;
+            padding: 2rem; max-width: 900px; margin: 0 auto;
+        }
+        nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        nav a:hover { text-decoration: underline; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+        section {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem;
+        }
+        h2 { color: var(--accent); font-size: 1.15rem; margin-bottom: 0.6rem; }
+        p, li { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+        ul { padding-left: 1.2rem; }
+        pre {
+            background: var(--code-bg); border: 1px solid var(--border);
+            border-radius: 6px; padding: 1rem; overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem; color: #e2e8f0;
+        }
+        code.inline {
+            background: var(--code-bg); padding: 0.15rem 0.4rem;
+            border-radius: 4px; font-family: monospace; color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../cpp.html">← C++ Guide</a>
+        <a href="../index.html">Archive Index</a>
+    </nav>
+    <header>
+        <h1><string></h1>
+        <p>Owning, resizable character sequences and numeric string conversions (cppreference).</p>
+    </header>
+    <section>
+        <h2>Core Type, Members & Free Functions</h2>
+        <ul>
+            <li><code class="inline">std::string</code> — mutable, memory-managed text container (alias for <code class="inline">std::basic_string<char></code>).</li>
+            <li><code class="inline">.size()</code> / <code class="inline">.empty()</code> / <code class="inline">.c_str()</code> — byte length, emptiness check, and null-terminated C-string pointer.</li>
+            <li><code class="inline">.find(sub)</code> & <code class="inline">.substr(pos, len)</code> — search for substring index (returns <code class="inline">std::string::npos</code> if missing) and slice substrings.</li>
+            <li><code class="inline">std::stoi</code> / <code class="inline">std::stod</code> / <code class="inline">std::to_string</code> — parse numbers from strings or convert numbers to strings.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Searching, Slicing & Concatenation</h2>
+        <p>Always compare <code class="inline">.find()</code> against <code class="inline">std::string::npos</code> before slicing.</p>
+        <pre><code>#include <iostream>
+#include <string>
+
+int main() {
+    std::string path = "/home/user/report.cpp";
+    path += ".bak"; // Append in-place
+
+    std::size_t dot = path.find('.');
+    if (dot != std::string::npos) {
+        std::string ext = path.substr(dot); // ".cpp.bak"
+        std::cout << "Extension: " << ext << '\n';
+    }
+
+    const char* raw = path.c_str(); // For C APIs expecting const char*
+    std::cout << "Length: " << path.size() << " (" << raw << ")\n";
+    return 0;
+}</code></pre>
+    </section>
+    <section>
+        <h2>String ↔ Number Conversions</h2>
+        <p><code class="inline">std::stoi</code> and <code class="inline">std::stod</code> throw <code class="inline">std::invalid_argument</code> if the input cannot be parsed.</p>
+        <pre><code>int port = std::stoi("8080");
+double ratio = std::stod("0.75");
+std::string msg = "Port=" + std::to_string(port);</code></pre>
+    </section>
+</body>
+</html>

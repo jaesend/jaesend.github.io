@@ -21,7 +21,7 @@
             color: var(--text);
             line-height: 1.6;
             padding: 2rem;
-            max-width: 900px;
+            max-width: 1180px;
             margin: 0 auto;
         }
         nav { margin-bottom: 1.5rem; }
@@ -48,6 +48,12 @@
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
             margin-top: 0.5rem;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 1.5rem;
+            align-items: start;
         }
         section {
             background: var(--surface);
@@ -80,76 +86,112 @@
             font-size: 0.9em;
             color: #e2e8f0;
         }
+        aside.sidebar {
+            position: sticky;
+            top: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.1rem;
+        }
+        aside.sidebar h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+        aside.sidebar p { font-size: 0.82rem; margin-bottom: 0.75rem; }
+        .header-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .header-stack a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.55rem 0.7rem;
+            color: var(--text);
+            text-decoration: none;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+        }
+        .header-stack a:hover { border-color: var(--accent); color: var(--accent); }
+        .header-stack span { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.75rem; }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            aside.sidebar { position: static; }
+        }
     </style>
 </head>
 <body>
 
-    <nav><a href="index.html">← Back to Archive Index</a></nav>
+    <nav><a href="index.html">&larr; Back to Archive Index</a></nav>
 
     <header>
         <h1>C++ Startup Guide</h1>
-        <span class="badge">Standard: C++17 / C++20 • Compiler: g++ / clang++</span>
+        <span class="badge">Standard: C++17 / C++20 &bull; Compiler: g++ / clang++</span>
     </header>
 
-    <section>
-        <h2>1. File Structure & Library Inclusion</h2>
-        <p>Source files use <code class="inline">.cpp</code>; header files use <code class="inline">.hpp</code> or <code class="inline">.h</code>. Angle brackets include standard library headers; quotes include local project headers.</p>
-        <pre><code>// main.cpp
-#include <iostream>   // Standard I/O library
-#include <vector>     // Standard dynamic array
+    <div class="layout">
+        <main>
+            <section>
+                <h2>1. File Structure &amp; Library Inclusion</h2>
+                <p>Source files use <code class="inline">.cpp</code>; header files use <code class="inline">.hpp</code> or <code class="inline">.h</code>. Angle brackets include standard library headers; quotes include local project headers.</p>
+                <pre><code>// main.cpp
+#include &lt;iostream&gt;   // Standard I/O library
+#include &lt;vector&gt;     // Standard dynamic array
 #include "utils.hpp"  // Local project header
 
 int main() {
-    std::cout << "Hello, C++\n";
+    std::cout &lt;&lt; "Hello, C++\n";
     return 0; // 0 indicates successful execution
 }</code></pre>
-    </section>
+            </section>
 
-    <section>
-        <h2>2. Basic Type Declarations</h2>
-        <p>C++ is statically typed. Variables can be initialized using assignment (<code class="inline">=</code>) or brace initialization (<code class="inline">{}</code>), which prevents narrowing conversions.</p>
-        <pre><code>int count = 42;              // Signed integer (typically 32-bit)
+            <section>
+                <h2>2. Basic Type Declarations</h2>
+                <p>C++ is statically typed. Variables can be initialized using assignment (<code class="inline">=</code>) or brace initialization (<code class="inline">{}</code>), which prevents narrowing conversions.</p>
+                <pre><code>int count = 42;              // Signed integer (typically 32-bit)
 double price{19.99};         // Double-precision floating point
 char grade = 'A';            // Single ASCII character
 bool is_active = true;       // Boolean (true / false)
 const int MAX_USERS = 100;   // Immutable constant
 auto inferred = 3.14f;       // Compiler deduces float</code></pre>
-    </section>
+            </section>
 
-    <section>
-        <h2>3. Array Declarations</h2>
-        <p>C++ supports raw C-style fixed arrays, safer <code class="inline">std::array</code> wrappers, and heap-allocated dynamic <code class="inline">std::vector</code> containers.</p>
-        <pre><code>#include <array>
-#include <vector>
+            <section>
+                <h2>3. Array Declarations</h2>
+                <p>C++ supports raw C-style fixed arrays, safer <code class="inline">std::array</code> wrappers, and heap-allocated dynamic <code class="inline">std::vector</code> containers.</p>
+                <pre><code>#include &lt;array&gt;
+#include &lt;vector&gt;
 
 // 1. C-style fixed array (stack-allocated)
 int raw_nums[3] = {10, 20, 30};
 
 // 2. Modern fixed-size array (knows its own size)
-std::array<int, 3> std_nums = {10, 20, 30};
+std::array&lt;int, 3&gt; std_nums = {10, 20, 30};
 
 // 3. Dynamic array (preferred for variable sizes)
-std::vector<int> dyn_nums = {10, 20, 30};
+std::vector&lt;int&gt; dyn_nums = {10, 20, 30};
 dyn_nums.push_back(40);</code></pre>
-    </section>
+            </section>
 
-    <section>
-        <h2>4. Function Declarations & Definitions</h2>
-        <p>Functions require explicit return and parameter types. Declarations (prototypes) often live in <code class="inline">.hpp</code> files while definitions live in <code class="inline">.cpp</code> files.</p>
-        <pre><code>// Function prototype (declaration)
+            <section>
+                <h2>4. Function Declarations &amp; Definitions</h2>
+                <p>Functions require explicit return and parameter types. Declarations (prototypes) often live in <code class="inline">.hpp</code> files while definitions live in <code class="inline">.cpp</code> files.</p>
+                <pre><code>// Function prototype (declaration)
 int add(int a, int b);
-void log_value(const std::string& msg); // Pass by const reference
+void log_value(const std::string&amp; msg); // Pass by const reference
 
 // Function definition
 int add(int a, int b) {
     return a + b;
 }</code></pre>
-    </section>
+            </section>
 
-    <section>
-        <h2>5. Compilation & Execution</h2>
-        <p>C++ compiles directly to native machine code via a compiler driver like <code class="inline">g++</code>.</p>
-        <pre><code># Compile single file with warnings and C++20 standard
+            <section>
+                <h2>5. Compilation &amp; Execution</h2>
+                <p>C++ compiles directly to native machine code via a compiler driver like <code class="inline">g++</code>.</p>
+                <pre><code># Compile single file with warnings and C++20 standard
 g++ -std=c++20 -Wall -Wextra main.cpp -o app
 
 # Compile multiple source files
@@ -160,7 +202,25 @@ g++ -std=c++20 main.cpp utils.cpp -o app
 
 # Execute on Windows
 app.exe</code></pre>
-    </section>
+            </section>
+        </main>
+
+        <aside class="sidebar" aria-label="C++ standard library headers">
+            <h2>Header Pages</h2>
+            <p>Dedicated cppreference-aligned pages with types, members, and call examples.</p>
+            <div class="header-stack">
+                <a href="headers/fstream.html">&lt;fstream&gt; <span>files</span></a>
+                <a href="headers/vector.html">&lt;vector&gt; <span>array</span></a>
+                <a href="headers/string.html">&lt;string&gt; <span>text</span></a>
+                <a href="headers/cmath.html">&lt;cmath&gt; <span>math</span></a>
+                <a href="headers/ctime.html">&lt;ctime&gt; <span>clock</span></a>
+                <a href="headers/cassert.html">&lt;cassert&gt; <span>assert</span></a>
+                <a href="headers/iostream.html">&lt;iostream&gt; <span>i/o</span></a>
+                <a href="headers/algorithm.html">&lt;algorithm&gt; <span>ops</span></a>
+                <a href="headers/memory.html">&lt;memory&gt; <span>ptrs</span></a>
+            </div>
+        </aside>
+    </div>
 
 </body>
 </html>
