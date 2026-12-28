@@ -3,51 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Language Startup Archive</title>
+    <title>jaesen.dev | Archive</title>
     <link rel="stylesheet" href="terminal.css">
+    <style>
+        .top-bar {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+            align-items: stretch;
+        }
+        .hub-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .hub-top {
+            display: flex;
+            gap: 0.85rem;
+            align-items: center;
+        }
+        .pfp-sigil {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+            border: 1px solid var(--accent-dim);
+            background: var(--code-bg);
+        }
+        .hub-meta {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+        .hub-handle {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .hub-arcs {
+            border-top: 1px solid var(--border);
+            padding-top: 0.6rem;
+            font-size: 0.83rem;
+            color: var(--muted);
+        }
+        .hub-arcs span {
+            color: var(--prompt);
+        }
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+        .rail-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .rail-item {
+            display: block;
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            padding: 0.65rem 0.75rem;
+        }
+        .rail-item:hover {
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+        .rail-item .meta {
+            display: block;
+            margin-top: 0.35rem;
+            color: var(--prompt);
+            font-size: 0.78rem;
+        }
+        .sector-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.15rem;
+        }
+        .feed-entry {
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+        }
+        .feed-entry:first-child { padding-top: 0; }
+        .feed-entry:last-child { border-bottom: none; padding-bottom: 0; }
+        .feed-meta {
+            color: var(--prompt);
+            font-size: 0.8rem;
+            margin-bottom: 0.2rem;
+        }
+        .delve-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--prompt);
+            padding: 0.8rem 1.1rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.88rem;
+        }
+        .delve-strip:hover { border-color: var(--accent); text-decoration: none; }
+        .delve-tag {
+            color: var(--prompt);
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+        @media (max-width: 960px) {
+            .top-bar, .portal-grid, .sector-row { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
-    <header>
-        <h1>// Language Startup Archive</h1>
-        <p class="subtitle">Minimalist syntax, structure, and toolchain quick-reference guides.</p>
-    </header>
+    <nav>
+        <a href="index.html">index.html</a>
+        <a href="cpp.html">cpp.html</a>
+        <a href="bash.html">bash.html</a>
+        <a href="packages.html">packages.html</a>
+        <a href="retro.html">retro.html</a>
+        <a href="genshin.html">genshin.html</a>
+        <a href="projects.html">projects.html</a>
+    </nav>
 
-    <main class="grid">
-		<a href="bash.html" class="card">
-			<div>
-				<h2>Bash & Unix Shell</h2>
-				<p>find, grep, sed, awk, xargs, permissions, tar/rsync, wildcard globbing, and ip/ping equivalents.</p>
-			</div>
-			<span class="meta">sh / bash | POSIX</span>
-		</a>
-		<a href="packages.html" class="card">
-			<div>
-				<h2>Packages & Managers</h2>
-				<p>brew, apt, pacman, dnf, and winget syntax alongside ffmpeg, yt-dlp, 7-Zip, vim, tmux, ripgrep, fd, fzf, and jq.</p>
-			</div>
-			<span class="meta">cli | cross-distro</span>
-		</a>
-        <a href="cpp.html" class="card">
-            <div>
-                <h2>C++</h2>
-                <p>Compiled systems programming language. Covers headers, static types, raw/standard arrays, free functions, and g++ build commands.</p>
+    <div class="top-bar">
+        <header style="margin-bottom: 0;">
+            <h1>jaesen.dev</h1>
+            <span class="badge">CS • Systems • Static Archive</span>
+            <p style="margin-top: 0.7rem;">
+                Intro: Jaesen — CS student building from the terminal out across C++, Rust, TypeScript, and Arch WSL.
+            </p>
+            <p style="margin-bottom: 0;">
+                Outtro: Everything here stays plain HTML, sharp borders, and easy to fork.
+            </p>
+        </header>
+
+        <aside class="hub-card" aria-label="User calling card">
+            <div class="hub-top">
+                <svg class="pfp-sigil" viewBox="0 0 64 64" role="img" aria-label="Generated user sigil">
+                    <rect width="64" height="64" fill="#040608" />
+                    <rect x="10" y="10" width="18" height="18" fill="#198754" opacity="0.65" />
+                    <rect x="34" y="16" width="20" height="12" fill="#56b6c2" opacity="0.55" />
+                    <rect x="16" y="34" width="32" height="18" fill="none" stroke="#33ff99" stroke-width="2" />
+                    <line x1="10" y1="54" x2="54" y2="10" stroke="#d6e4ee" stroke-width="1.2" opacity="0.45" />
+                </svg>
+                <div>
+                    <div class="hub-handle">@jaesend</div>
+                    <div class="hub-meta">calling card • local profile<br>role: systems / archive</div>
+                </div>
             </div>
-            <span class="meta">ext: .cpp / .hpp | g++</span>
-        </a>
-
-        <a href="java.html" class="card">
-            <div>
-                <h2>Java</h2>
-                <p>Object-oriented, JVM-based language. Covers package/class structure, primitive vs. reference types, methods, javac, and runtime execution.</p>
+            <div class="hub-arcs">
+                <div><span>arcs:</span> cpp-headers, wsl-tooling</div>
+                <div><span>status:</span> static-hub-v1</div>
             </div>
-            <span class="meta">ext: .java | javac → java</span>
-        </a>
-    </main>
+        </aside>
+    </div>
 
-    <footer>
-        <p>Archive Index • Local Documentation Build</p>
-    </footer>
+    <div class="portal-grid">
+        <aside class="sidebar" aria-label="Language and CLI rail">
+            <h2>Startup Rail</h2>
+            <div class="rail-stack">
+                <a class="rail-item" href="bash.html">
+                    <h3>Bash & Unix Shell</h3>
+                    <p style="margin-bottom: 0;">Streams, globs, perms, ip/ping.</p>
+                    <span class="meta">sh / bash | POSIX</span>
+                </a>
+                <a class="rail-item" href="packages.html">
+                    <h3>Packages & Managers</h3>
+                    <p style="margin-bottom: 0;">pacman, apt, brew, winget, 7z.</p>
+                    <span class="meta">cli | cross-distro</span>
+                </a>
+                <a class="rail-item" href="cpp.html">
+                    <h3>C++</h3>
+                    <p style="margin-bottom: 0;">Headers, builds, cppreference.</p>
+                    <span class="meta">.cpp / .hpp | g++</span>
+                </a>
+                <a class="rail-item" href="java.html">
+                    <h3>Java</h3>
+                    <p style="margin-bottom: 0;">Classes, types, javac flow.</p>
+                    <span class="meta">.java | JVM</span>
+                </a>
+            </div>
+        </aside>
+
+        <main>
+            <section>
+                <h2>Comp Tech Feed</h2>
+                <div class="feed-entry">
+                    <div class="feed-meta">[c++ / memory] RAII vs. manual lifetimes</div>
+                    <p style="margin-bottom: 0;">Keeping ownership explicit at module boundaries so teardown stays predictable.</p>
+                </div>
+                <div class="feed-entry">
+                    <div class="feed-meta">[wsl / arch] mount boundaries & SSH</div>
+                    <p style="margin-bottom: 0;">Separating Windows pathing quirks from Linux repo state and per-host keys.</p>
+                </div>
+                <div class="feed-entry">
+                    <div class="feed-meta">[web / ui] zero-runtime terminal sheets</div>
+                    <p style="margin-bottom: 0;">Sharing one CSS file across subpages instead of duplicating theme tokens.</p>
+                </div>
+            </section>
+
+            <div class="sector-row" aria-label="Standing topic portals">
+                <a class="card" href="retro.html">
+                    <div>
+                        <h3>Retro Gaming</h3>
+                        <p>Cartridge eras, CRT feel, console notes, and playthrough logs.</p>
+                    </div>
+                    <span class="meta">portal // /retro.html</span>
+                </a>
+                <a class="card" href="genshin.html">
+                    <div>
+                        <h3>Genshin Impact</h3>
+                        <p>Team comps, build sheets, patch impressions, and tracking.</p>
+                    </div>
+                    <span class="meta">portal // /genshin.html</span>
+                </a>
+                <a class="card" href="projects.html">
+                    <div>
+                        <h3>Programming Projects</h3>
+                        <p>htmui, Astro/GitHub Pages builds, and systems experiments.</p>
+                    </div>
+                    <span class="meta">portal // /projects.html</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <section aria-label="Extraneous delves" style="padding: 0.9rem 1.1rem; margin-bottom: 0.7rem;">
+        <h2 style="margin-bottom: 0.45rem;">Extraneous Delves</h2>
+        <a class="delve-strip" href="delves/game-take-01.html">
+            <span>Quick delve: why older UI menus still beat modern radial layers.</span>
+            <span class="delve-tag">[opinion // 01]</span>
+        </a>
+        <a class="delve-strip" href="delves/hardware-note-02.html" style="margin-bottom: 0;">
+            <span>One-off note: dual-booting and keeping live USB images verifiable.</span>
+            <span class="delve-tag">[side // 02]</span>
+        </a>
+    </section>
 
 </body>
 </html>
