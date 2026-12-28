@@ -1,0 +1,237 @@
+:root {
+    --bg: #07090c;
+    --surface: #0c1015;
+    --code-bg: #040608;
+    --border: #1d2833;
+    --border-bright: #2f4356;
+    --text: #d6e4ee;
+    --muted: #6e8396;
+    --accent: #33ff99;
+    --accent-dim: #198754;
+    --prompt: #56b6c2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+}
+
+html, body {
+    font-family: "Consolas", "Lucida Console", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: none;
+}
+
+body {
+    padding: 1.75rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.015) 50%, transparent 50%); background-size: 100% 4px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+nav::before {
+    content: "cwd@archive:~$ ";
+    color: var(--prompt);
+}
+
+header {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+header h1::before {
+    content: "> ";
+    color: var(--accent);
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--border-bright);
+    background: var(--code-bg);
+    color: var(--prompt);
+    font-size: 0.82rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+section, .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.15rem;
+}
+
+h2 {
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+h2::before {
+    content: "## ";
+    color: var(--muted);
+}
+
+h3 {
+    font-size: 0.98rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+}
+
+p, li {
+    color: var(--muted);
+    margin-bottom: 0.55rem;
+}
+
+ul {
+    padding-left: 1.25rem;
+}
+
+pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-dim);
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    color: var(--text);
+    font-size: 0.88rem;
+    margin-top: 0.45rem;
+    margin-bottom: 0.65rem;
+}
+
+code.inline {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 0.05rem 0.35rem;
+    color: var(--prompt);
+    font-size: 0.92em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.4rem;
+    font-size: 0.88rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    background: var(--code-bg);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+td {
+    color: var(--muted);
+}
+
+aside.sidebar {
+    position: sticky;
+    top: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.95rem;
+}
+
+.header-stack, .toc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.header-stack a, .toc a {
+    display: flex;
+    justify-content: space-between;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 0.42rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.header-stack a:hover, .toc a:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.header-stack span {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0;
+}
+
+.card:hover {
+    border-color: var(--accent);
+}
+
+.card .meta {
+    color: var(--prompt);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+}
+
+@media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.sidebar { position: static; }
+}
